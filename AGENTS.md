@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Preserve the five public TanStack routes and Indonesian educational content; migration must retain the original navigation and assessments.
+- Keep major definitions in src/lib/jurusan.ts and assessment scoring in src/lib/quiz.ts, with tests under src/test, so informational pages and results share one source.
+- Store imported photographs and logos as Lovable asset pointers; only the favicon is a binary public file, avoiding large media in the repository.

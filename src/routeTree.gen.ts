@@ -10,33 +10,73 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as JurusanRouteImport } from './routes/jurusan'
+import { Route as KemampuanRouteImport } from './routes/kemampuan'
+import { Route as PekerjaanRouteImport } from './routes/pekerjaan'
+import { Route as TesMinatRouteImport } from './routes/tes-minat'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const JurusanRoute = JurusanRouteImport.update({
+  id: '/jurusan',
+  path: '/jurusan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KemampuanRoute = KemampuanRouteImport.update({
+  id: '/kemampuan',
+  path: '/kemampuan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PekerjaanRoute = PekerjaanRouteImport.update({
+  id: '/pekerjaan',
+  path: '/pekerjaan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TesMinatRoute = TesMinatRouteImport.update({
+  id: '/tes-minat',
+  path: '/tes-minat',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/jurusan': typeof JurusanRoute
+  '/kemampuan': typeof KemampuanRoute
+  '/pekerjaan': typeof PekerjaanRoute
+  '/tes-minat': typeof TesMinatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/jurusan': typeof JurusanRoute
+  '/kemampuan': typeof KemampuanRoute
+  '/pekerjaan': typeof PekerjaanRoute
+  '/tes-minat': typeof TesMinatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/jurusan': typeof JurusanRoute
+  '/kemampuan': typeof KemampuanRoute
+  '/pekerjaan': typeof PekerjaanRoute
+  '/tes-minat': typeof TesMinatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/jurusan' | '/kemampuan' | '/pekerjaan' | '/tes-minat'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/jurusan' | '/kemampuan' | '/pekerjaan' | '/tes-minat'
+  id: '__root__' | '/' | '/jurusan' | '/kemampuan' | '/pekerjaan' | '/tes-minat'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  JurusanRoute: typeof JurusanRoute
+  KemampuanRoute: typeof KemampuanRoute
+  PekerjaanRoute: typeof PekerjaanRoute
+  TesMinatRoute: typeof TesMinatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +88,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/jurusan': {
+      id: '/jurusan'
+      path: '/jurusan'
+      fullPath: '/jurusan'
+      preLoaderRoute: typeof JurusanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kemampuan': {
+      id: '/kemampuan'
+      path: '/kemampuan'
+      fullPath: '/kemampuan'
+      preLoaderRoute: typeof KemampuanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pekerjaan': {
+      id: '/pekerjaan'
+      path: '/pekerjaan'
+      fullPath: '/pekerjaan'
+      preLoaderRoute: typeof PekerjaanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tes-minat': {
+      id: '/tes-minat'
+      path: '/tes-minat'
+      fullPath: '/tes-minat'
+      preLoaderRoute: typeof TesMinatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  JurusanRoute: JurusanRoute,
+  KemampuanRoute: KemampuanRoute,
+  PekerjaanRoute: PekerjaanRoute,
+  TesMinatRoute: TesMinatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,0 +1,100 @@
+[
+  {
+    "capability": "code",
+    "source": "Five TanStack Start pages and shared UI",
+    "outcome": "Preserve source experience",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "schema",
+    "source": "No database calls or schema in application code",
+    "outcome": "Not required",
+    "status": "not_applicable",
+    "next_action": ""
+  },
+  {
+    "capability": "records",
+    "source": "Static major and question definitions in source; no persistent data store",
+    "outcome": "Preserve bundled definitions",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "auth identities",
+    "source": "No sign-in or accounts in source pages",
+    "outcome": "Not required",
+    "status": "not_applicable",
+    "next_action": ""
+  },
+  {
+    "capability": "authorization",
+    "source": "Public informational site",
+    "outcome": "Preserve public access",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "Bundled photographs, logos and favicon",
+    "outcome": "All 18 nonempty supplied media files imported as asset pointers; favicon preserved. Unreferenced siswasmk.jpg was empty in source and omitted.",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "external providers",
+    "source": "Google Fonts stylesheet and Unsplash attribution",
+    "outcome": "Preserve existing links",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "public endpoints",
+    "source": "Five public page URLs",
+    "outcome": "Preserve paths and search parameters",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "callbacks",
+    "source": "No callback handlers in source",
+    "outcome": "Not required",
+    "status": "not_applicable",
+    "next_action": ""
+  },
+  {
+    "capability": "webhooks",
+    "source": "No webhook handlers in source",
+    "outcome": "Not required",
+    "status": "not_applicable",
+    "next_action": ""
+  },
+  {
+    "capability": "schedules",
+    "source": "No schedules in source",
+    "outcome": "Not required",
+    "status": "not_applicable",
+    "next_action": ""
+  },
+  {
+    "capability": "secrets",
+    "source": "No environment variables used by application",
+    "outcome": "Not required",
+    "status": "not_applicable",
+    "next_action": ""
+  },
+  {
+    "capability": "cutover",
+    "source": "No published target yet",
+    "outcome": "Prepare preview; user publishes when ready",
+    "status": "ready",
+    "next_action": "User publishes app; published hosting has not been exercised."
+  },
+  {
+    "capability": "verification",
+    "source": "Existing routing, major-detail and quiz tests",
+    "outcome": "Four tests passed; browser checked five direct routes, filters, detail dialog, all major photos, metadata, 25-question completion/reset, mobile menu and 404; no page runtime errors.",
+    "status": "verified",
+    "next_action": ""
+  }
+]
