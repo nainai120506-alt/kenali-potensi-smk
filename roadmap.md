@@ -1,7 +1,8 @@
-# Migration tasks
+# Pengembangan Kenali Potensimu
 
-- [x] Inspect source and inventory capabilities.
-- [x] Import five pages, shared design, and assessment content.
-- [x] Import and verify original media.
-- [x] Run tests and check desktop/mobile navigation and complete assessment.
-- [x] Finalize capability ledger and save changes.
+- [x] Periksa struktur, konten, dan aturan penilaian lama.
+- [x] Konfirmasi tambahan bidang Kesehatan (total delapan bidang).
+- [ ] Perluas katalog lengkap tanpa duplikasi dan simpan di Lovable Cloud.
+- [ ] Perbarui identitas Kota Padang dan alur bidang → jurusan → detail pada tiga fitur.
+- [ ] Perluas Tes Minat untuk seluruh jurusan dengan alasan dan hasil bidang.
+- [ ] Uji data, penilaian, navigasi, dan tampilan desktop/ponsel.

@@ -1,6 +1,7 @@
+import { JURUSAN_BARU, INFO_BARU, type JurusanBaruId } from "./jurusan-baru";
 export type JurusanId =
   | "tkj" | "rpl" | "dkv" | "tkr" | "tbsm" | "tl" | "tp"
-  | "akl" | "mplb" | "bdp" | "kul" | "php" | "kep" | "tbs";
+  | "akl" | "mplb" | "bdp" | "kul" | "php" | "kep" | "tbs" | JurusanBaruId;
 
 export interface Pekerjaan { judul: string; deskripsi: string; gaji: string; icon: string }
 export interface Skill { nama: string; detail: string; level: number }
@@ -21,7 +22,7 @@ export interface Jurusan {
 
 export const JURUSAN: Jurusan[] = [
   {
-    id: "tkj", nama: "Teknik Komputer dan Jaringan", singkatan: "TKJ", bidang: "Teknologi Informasi", icon: "🌐",
+    id: "tkj", nama: "Teknik Komputer dan Jaringan", singkatan: "TKJ", bidang: "Teknologi dan Rekayasa", icon: "🌐",
     deskripsi: "Mempelajari cara merakit komputer, memperbaiki perangkat, serta membangun dan mengelola jaringan internet di sekolah, kantor hingga perusahaan.",
     dipelajari: ["Perakitan & perbaikan komputer", "Instalasi sistem operasi", "Jaringan LAN, WAN & Wi-Fi", "Konfigurasi router (MikroTik, Cisco)", "Server & keamanan jaringan", "Fiber optik"],
     lamaBelajar: "3 tahun (termasuk PKL 3–6 bulan)",
@@ -46,7 +47,7 @@ export const JURUSAN: Jurusan[] = [
     ],
   },
   {
-    id: "rpl", nama: "Rekayasa Perangkat Lunak", singkatan: "RPL", bidang: "Teknologi Informasi", icon: "💻",
+    id: "rpl", nama: "Rekayasa Perangkat Lunak", singkatan: "RPL", bidang: "Teknologi dan Rekayasa", icon: "💻",
     deskripsi: "Belajar membuat aplikasi, website, dan game—mulai dari merancang tampilan, menulis kode program, sampai mengelola database.",
     dipelajari: ["Dasar pemrograman", "Pemrograman web (HTML, CSS, JavaScript, PHP)", "Aplikasi mobile Android", "Basis data (SQL)", "Desain UI/UX", "Pemrograman berorientasi objek"],
     lamaBelajar: "3 tahun (termasuk PKL)",
@@ -71,7 +72,7 @@ export const JURUSAN: Jurusan[] = [
     ],
   },
   {
-    id: "dkv", nama: "Desain Komunikasi Visual", singkatan: "DKV", bidang: "Seni & Industri Kreatif", icon: "🎨",
+    id: "dkv", nama: "Desain Komunikasi Visual", singkatan: "DKV", bidang: "Seni dan Industri Kreatif", icon: "🎨",
     deskripsi: "Mengolah ide menjadi karya visual: desain grafis, ilustrasi, fotografi, video, animasi dan branding untuk menyampaikan pesan.",
     dipelajari: ["Dasar seni rupa & nirmana", "Desain grafis (Photoshop, Illustrator, Canva)", "Fotografi", "Videografi & editing", "Animasi 2D", "Tipografi & branding"],
     lamaBelajar: "3 tahun (termasuk PKL)",
@@ -96,7 +97,7 @@ export const JURUSAN: Jurusan[] = [
     ],
   },
   {
-    id: "tkr", nama: "Teknik Kendaraan Ringan", singkatan: "TKR", bidang: "Teknologi & Rekayasa", icon: "🚗",
+    id: "tkr", nama: "Teknik Kendaraan Ringan", singkatan: "TKR", bidang: "Teknologi dan Rekayasa", icon: "🚗",
     deskripsi: "Mempelajari cara kerja, perawatan dan perbaikan mobil—mesin, sistem kelistrikan, rem, suspensi hingga teknologi injeksi modern.",
     dipelajari: ["Motor bensin & diesel", "Sistem bahan bakar injeksi (EFI)", "Kelistrikan bodi & AC mobil", "Sistem rem, kemudi & suspensi", "Pemindah tenaga (transmisi)", "Diagnosa dengan scanner"],
     lamaBelajar: "3 tahun (termasuk PKL di bengkel/dealer)",
@@ -120,7 +121,7 @@ export const JURUSAN: Jurusan[] = [
     ],
   },
   {
-    id: "tbsm", nama: "Teknik dan Bisnis Sepeda Motor", singkatan: "TBSM", bidang: "Teknologi & Rekayasa", icon: "🏍️",
+    id: "tbsm", nama: "Teknik dan Bisnis Sepeda Motor", singkatan: "TBSM", bidang: "Teknologi dan Rekayasa", icon: "🏍️",
     deskripsi: "Fokus pada perawatan, perbaikan dan modifikasi sepeda motor, sekaligus belajar mengelola bisnis bengkel motor.",
     dipelajari: ["Mesin motor 2 & 4 tak", "Sistem injeksi motor (PGM-FI)", "Kelistrikan motor", "Chassis & pengereman", "Motor listrik", "Kewirausahaan bengkel"],
     lamaBelajar: "3 tahun (termasuk PKL di AHASS/dealer)",
@@ -144,7 +145,7 @@ export const JURUSAN: Jurusan[] = [
     ],
   },
   {
-    id: "tl", nama: "Teknik Instalasi Tenaga Listrik", singkatan: "TITL", bidang: "Teknologi & Rekayasa", icon: "⚡",
+    id: "tl", nama: "Teknik Instalasi Tenaga Listrik", singkatan: "TITL", bidang: "Teknologi dan Rekayasa", icon: "⚡",
     deskripsi: "Belajar memasang dan merawat instalasi listrik di rumah, gedung dan industri, termasuk panel listrik, motor listrik dan panel surya.",
     dipelajari: ["Dasar listrik & elektronika", "Instalasi penerangan rumah & gedung", "Panel listrik & PLC", "Instalasi motor listrik", "Pembangkit tenaga surya", "K3 kelistrikan"],
     lamaBelajar: "3 tahun (termasuk PKL)",
@@ -168,7 +169,7 @@ export const JURUSAN: Jurusan[] = [
     ],
   },
   {
-    id: "tp", nama: "Teknik Pemesinan", singkatan: "TPM", bidang: "Teknologi & Rekayasa", icon: "⚙️",
+    id: "tp", nama: "Teknik Pemesinan", singkatan: "TPM", bidang: "Teknologi dan Rekayasa", icon: "⚙️",
     deskripsi: "Mempelajari pembuatan komponen logam menggunakan mesin bubut, frais, gerinda hingga mesin CNC yang dikendalikan komputer.",
     dipelajari: ["Gambar teknik & CAD", "Mesin bubut & frais", "Pemrograman CNC", "Pengukuran presisi", "Pengelasan dasar", "Material teknik"],
     lamaBelajar: "3 tahun (termasuk PKL di industri)",
@@ -192,7 +193,7 @@ export const JURUSAN: Jurusan[] = [
     ],
   },
   {
-    id: "akl", nama: "Akuntansi dan Keuangan Lembaga", singkatan: "AKL", bidang: "Bisnis & Manajemen", icon: "📊",
+    id: "akl", nama: "Akuntansi dan Keuangan Lembaga", singkatan: "AKL", bidang: "Bisnis dan Manajemen", icon: "📊",
     deskripsi: "Belajar mencatat, mengolah dan melaporkan keuangan perusahaan, perbankan, dan lembaga pemerintahan, termasuk perpajakan.",
     dipelajari: ["Akuntansi dasar & jurnal", "Laporan keuangan", "Perpajakan", "Aplikasi akuntansi (MYOB, Accurate)", "Excel untuk keuangan", "Akuntansi perbankan & pemerintahan"],
     lamaBelajar: "3 tahun (termasuk PKL)",
@@ -216,7 +217,7 @@ export const JURUSAN: Jurusan[] = [
     ],
   },
   {
-    id: "mplb", nama: "Manajemen Perkantoran dan Layanan Bisnis", singkatan: "MPLB", bidang: "Bisnis & Manajemen", icon: "🗂️",
+    id: "mplb", nama: "Manajemen Perkantoran dan Layanan Bisnis", singkatan: "MPLB", bidang: "Bisnis dan Manajemen", icon: "🗂️",
     deskripsi: "Menyiapkan siswa menjadi tenaga administrasi profesional: mengelola surat, arsip, jadwal, rapat dan pelayanan pelanggan di kantor.",
     dipelajari: ["Administrasi & kearsipan", "Korespondensi (surat-menyurat)", "Microsoft Office", "Public speaking & etika kantor", "Manajemen rapat & agenda", "Layanan pelanggan"],
     lamaBelajar: "3 tahun (termasuk PKL)",
@@ -240,7 +241,7 @@ export const JURUSAN: Jurusan[] = [
     ],
   },
   {
-    id: "bdp", nama: "Bisnis Digital & Pemasaran", singkatan: "BDP", bidang: "Bisnis & Manajemen", icon: "📈",
+    id: "bdp", nama: "Bisnis Digital dan Pemasaran", singkatan: "BDP", bidang: "Bisnis dan Manajemen", icon: "📈",
     deskripsi: "Belajar cara menjual produk, baik langsung maupun online: digital marketing, marketplace, media sosial hingga membangun usaha sendiri.",
     dipelajari: ["Dasar pemasaran", "Digital marketing & iklan online", "Mengelola marketplace", "Konten media sosial", "Komunikasi bisnis & negosiasi", "Kewirausahaan"],
     lamaBelajar: "3 tahun (termasuk PKL)",
@@ -265,7 +266,7 @@ export const JURUSAN: Jurusan[] = [
     ],
   },
   {
-    id: "kul", nama: "Kuliner", singkatan: "KUL", bidang: "Pariwisata", icon: "🍳",
+    id: "kul", nama: "Kuliner", singkatan: "KUL", bidang: "Pariwisata dan Perhotelan", icon: "🍳",
     deskripsi: "Mempelajari seni mengolah makanan dan minuman: masakan Nusantara & internasional, pastry, penyajian hingga mengelola usaha kuliner.",
     dipelajari: ["Pengolahan makanan Nusantara", "Masakan kontinental & Asia", "Pastry & bakery", "Food plating & garnish", "Sanitasi & keamanan pangan", "Usaha kuliner"],
     lamaBelajar: "3 tahun (termasuk PKL di hotel/restoran)",
@@ -289,7 +290,7 @@ export const JURUSAN: Jurusan[] = [
     ],
   },
   {
-    id: "php", nama: "Perhotelan", singkatan: "PH", bidang: "Pariwisata", icon: "🏨",
+    id: "php", nama: "Perhotelan", singkatan: "PH", bidang: "Pariwisata dan Perhotelan", icon: "🏨",
     deskripsi: "Mempelajari pelayanan tamu di hotel, resort dan kapal pesiar: front office, housekeeping, food & beverage service dan bahasa asing.",
     dipelajari: ["Front office & reservasi", "Housekeeping", "Food & beverage service", "Bahasa Inggris pariwisata", "Etika & pelayanan prima", "Event & MICE"],
     lamaBelajar: "3 tahun (termasuk PKL di hotel)",
@@ -314,7 +315,7 @@ export const JURUSAN: Jurusan[] = [
     ],
   },
   {
-    id: "kep", nama: "Layanan Kesehatan (Asisten Keperawatan)", singkatan: "LK", bidang: "Kesehatan & Pekerjaan Sosial", icon: "🩺",
+    id: "kep", nama: "Layanan Kesehatan (Asisten Keperawatan)", singkatan: "LK", bidang: "Kesehatan", icon: "🩺",
     deskripsi: "Mempelajari cara merawat dan membantu pasien, lansia dan anak dalam kebutuhan sehari-hari, serta pertolongan pertama.",
     dipelajari: ["Anatomi & fisiologi tubuh", "Kebutuhan dasar manusia", "Pertolongan pertama (P3K)", "Perawatan lansia & bayi", "Komunikasi terapeutik", "Gizi & kesehatan lingkungan"],
     lamaBelajar: "3 tahun (termasuk PKL di klinik/rumah sakit)",
@@ -338,7 +339,7 @@ export const JURUSAN: Jurusan[] = [
     ],
   },
   {
-    id: "tbs", nama: "Tata Busana", singkatan: "TB", bidang: "Seni & Industri Kreatif", icon: "👗",
+    id: "tbs", nama: "Tata Busana", singkatan: "TB", bidang: "Kecantikan dan Tata Busana", icon: "👗",
     deskripsi: "Belajar merancang dan menjahit pakaian: desain fashion, membuat pola, menjahit, menghias kain hingga bisnis butik.",
     dipelajari: ["Menggambar desain busana", "Membuat pola", "Teknik menjahit", "Tekstil & bahan", "Hiasan busana (bordir, payet)", "Bisnis fashion"],
     lamaBelajar: "3 tahun (termasuk PKL di butik/garmen)",
@@ -361,6 +362,7 @@ export const JURUSAN: Jurusan[] = [
       { nama: "Selera estetika", detail: "Memadukan warna dan model.", level: 80 },
     ],
   },
+  ...JURUSAN_BARU,
 ];
 
 export const getJurusan = (id: JurusanId): Jurusan => {
@@ -382,6 +384,7 @@ export interface InfoJurusan {
 // Informasi pendukung untuk eksplorasi awal. Ketersediaan alat dan sertifikasi
 // dapat berbeda di tiap sekolah, sehingga ditampilkan sebagai contoh.
 export const INFO_JURUSAN: Record<JurusanId, InfoJurusan> = {
+  ...INFO_BARU as Record<JurusanBaruId, InfoJurusan>,
   tkj: {
     alatPraktik: ["PC dan laptop", "Router dan switch", "Access point", "Tang crimping dan LAN tester", "Kabel UTP dan konektor RJ45", "Fiber cleaver dan splicer", "Server atau mesin virtual"],
     kegiatanPraktik: ["Merakit dan menginstal komputer", "Membuat kabel LAN lalu mengujinya", "Mengonfigurasi router dan Wi-Fi", "Membuat jaringan sekolah atau kantor sederhana"],

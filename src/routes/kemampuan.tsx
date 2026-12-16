@@ -1,16 +1,25 @@
 import type { ReactNode } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, notFound } from "@tanstack/react-router";
 import { Wrench, Heart, Lightbulb } from "lucide-react";
-import { getJurusan, INFO_JURUSAN, type Skill } from "@/lib/jurusan";
-import { FOTO } from "@/lib/images";
+import { type Skill } from "@/lib/jurusan";
+
 import { PageHero } from "@/components/site-layout";
-import { JurusanPicker, jurusanSearch } from "@/components/jurusan-picker";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { JurusanExplorer } from "@/components/jurusan-explorer";
+import { JurusanVisual } from "@/components/jurusan-visual";
+import { CatalogError, CatalogNotFound } from "@/components/catalog-state";
+import { katalogSearch } from "@/lib/catalog";
+import { majorDetailOptions } from "@/lib/catalog-query";
+import type { JurusanId } from "@/lib/jurusan";
 
 export const Route = createFileRoute("/kemampuan")({
-  validateSearch: jurusanSearch,
+  validateSearch: katalogSearch,
+  loaderDeps: ({ search }) => ({ j: search.j }),
+  loader: async ({ context, deps }) => { if (deps.j) await context.queryClient.ensureQueryData(majorDetailOptions(deps.j)); },
+  errorComponent: CatalogError, notFoundComponent: CatalogNotFound,
   head: () => ({
     meta: [
-      { title: "Kemampuan Setiap Jurusan SMK — Kenali Potensimu" },
+      { title: "Kemampuan Setiap Jurusan SMK di Kota Padang — Kenali Potensimu" },
       { name: "description", content: "Keterampilan teknis, sikap penting, dan cara melatih kemampuan untuk setiap jurusan SMK." },
       { property: "og:title", content: "Kemampuan Setiap Jurusan SMK" },
       { property: "og:description", content: "Kenali dan latih kemampuan yang dibutuhkan tiap jurusan." },
@@ -41,17 +50,20 @@ function SkillList({ title, icon, items, tone }: { title: string; icon: ReactNod
 }
 
 function Page() {
-  const { j = "tkj" } = Route.useSearch();
+  const search = Route.useSearch();
   const nav = Route.useNavigate();
-  const jur = getJurusan(j);
-  const info = INFO_JURUSAN[j];
-  return (
-    <>
-      <PageHero emoji="🧠" title="Kemampuan yang Dibutuhkan" subtitle="Kenali kemampuan yang akan dikembangkan dan cara sederhana untuk mulai melatihnya dari sekarang." />
-      <div className="mx-auto max-w-5xl px-4 py-8">
-        <JurusanPicker value={j} onChange={(id) => nav({ search: { j: id }, replace: true })} />
+  return <><PageHero emoji="🧠" title="Kemampuan yang Dibutuhkan" subtitle="Kenali kemampuan yang akan dikembangkan dan cara melatihnya. Panduan eksplorasi SMK di Kota Padang." />
+    <JurusanExplorer to="/kemampuan" search={search} onSearch={(s) => nav({ search: s, replace: true })}>{search.j && <Detail id={search.j} />}</JurusanExplorer>
+  </>;
+}
+function Detail({ id }: { id: JurusanId }) {
+  const { data } = useSuspenseQuery(majorDetailOptions(id));
+  if (!data) throw notFound();
+  const jur = data.major;
+  const info = data.details;
+  return <>
         <div className="mt-5 flex flex-col gap-4 rounded-2xl border border-border bg-soft p-5 sm:flex-row sm:items-center">
-          <img src={FOTO[j]} alt={`Kegiatan yang berkaitan dengan ${jur.nama}`} className="aspect-[4/3] w-full rounded-xl object-cover sm:size-28" />
+          <JurusanVisual jurusan={jur} priority className="aspect-[4/3] w-full rounded-xl object-cover sm:size-28" />
           <div>
             <h2 className="text-2xl font-semibold">{jur.icon} {jur.nama}</h2>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{jur.deskripsi}</p>
@@ -75,7 +87,6 @@ function Page() {
             ))}
           </div>
         </section>
-      </div>
-    </>
-  );
+
+  </>;
 }

@@ -193,7 +193,7 @@ export function hitungHasil(jawaban: (number | undefined)[], soal: Pertanyaan[] 
 }
 
 /** Everyday interests, not prior technical knowledge, for each individual major. */
-const MINAT_DASAR: Record<JurusanId, string[]> = {
+const MINAT_DASAR: Partial<Record<JurusanId, string[]>> = {
   tkj: ["mengenali bagian-bagian komputer", "mencari penyebab Wi-Fi di rumah tidak lancar", "belajar memasang kabel jaringan", "mencoba mengatur koneksi internet", "memahami cara komputer saling terhubung", "merawat laptop agar tetap bekerja dengan baik", "belajar melindungi akun dan jaringan dari gangguan", "membantu teman mengatasi masalah komputer", "mengenal cara kerja penyimpanan dan server", "mencoba membuat jaringan kecil dengan bimbingan"],
   rpl: ["mencari tahu bagaimana aplikasi di HP dibuat", "mencoba membuat halaman website sederhana", "memecahkan teka-teki logika", "menyusun langkah-langkah untuk menyelesaikan masalah", "belajar menulis kode program dari awal", "mencari penyebab aplikasi tidak berjalan", "merancang tampilan aplikasi yang mudah digunakan", "mengatur data agar mudah dicari", "membuat permainan digital sederhana", "mengembangkan aplikasi untuk membantu kegiatan sehari-hari"],
   dkv: ["menggambar untuk menyampaikan ide", "memadukan warna agar tampilan menarik", "membuat poster acara sekolah", "mengedit foto dengan aplikasi desain", "mencoba mengambil foto dengan komposisi yang baik", "menyusun tulisan dan gambar agar mudah dibaca", "membuat video pendek yang bercerita", "merancang simbol atau logo sederhana", "mencoba membuat ilustrasi digital", "mengubah pesan menjadi karya visual"],
@@ -221,7 +221,7 @@ export const OPSI_JURUSAN = [
 export function pertanyaanJurusan(id: JurusanId): SoalJurusan[] {
   const j = JURUSAN.find((jur) => jur.id === id)!;
   return [
-    ...MINAT_DASAR[id].map((aspek) => ({ tanya: `Apakah kamu tertarik untuk ${aspek}?`, aspek, kategori: "Minat dasar" as const })),
+    ...(MINAT_DASAR[id] ?? j.dipelajari.map((materi) => `mengenal ${materi.toLowerCase()}`)).map((aspek) => ({ tanya: `Apakah kamu tertarik untuk ${aspek}?`, aspek, kategori: "Minat dasar" as const })),
     { tanya: `Apakah kamu mau mempelajari ${j.dipelajari[0]?.toLowerCase()} dari dasar, meskipun belum pernah mencobanya?`, aspek: `belajar ${j.dipelajari[0]?.toLowerCase()} dari dasar`, kategori: "Sikap belajar" },
     { tanya: `Saat latihan ${j.singkatan} belum berhasil, apakah kamu mau mencoba lagi dengan bimbingan?`, aspek: "mencoba kembali saat latihan belum berhasil", kategori: "Sikap belajar" },
     { tanya: `Apakah kamu bersedia mengikuti petunjuk, menjaga keselamatan, dan menggunakan alat praktik ${j.singkatan} dengan bertanggung jawab?`, aspek: "mengikuti petunjuk dan menjaga keselamatan praktik", kategori: "Sikap belajar" },

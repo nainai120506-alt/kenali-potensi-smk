@@ -14,7 +14,7 @@ import php from "@/assets/php.jpg.asset.json";
 import kep from "@/assets/kep.jpg.asset.json";
 import tbs from "@/assets/tbs.jpg.asset.json";
 
-export const FOTO: Record<JurusanId, string> = {
+export const FOTO: Partial<Record<JurusanId, string>> = {
   tkj: tkj.url,
   rpl: rpl.url,
   dkv: dkv.url,

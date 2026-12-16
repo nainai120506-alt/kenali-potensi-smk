@@ -1,15 +1,24 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, notFound } from "@tanstack/react-router";
 import { CheckCircle2, MapPin, TrendingUp, Wallet } from "lucide-react";
-import { getJurusan, INFO_JURUSAN } from "@/lib/jurusan";
-import { FOTO } from "@/lib/images";
+
+
 import { PageHero } from "@/components/site-layout";
-import { JurusanPicker, jurusanSearch } from "@/components/jurusan-picker";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { JurusanExplorer } from "@/components/jurusan-explorer";
+import { JurusanVisual } from "@/components/jurusan-visual";
+import { CatalogError, CatalogNotFound } from "@/components/catalog-state";
+import { katalogSearch } from "@/lib/catalog";
+import { majorDetailOptions } from "@/lib/catalog-query";
+import type { JurusanId } from "@/lib/jurusan";
 
 export const Route = createFileRoute("/pekerjaan")({
-  validateSearch: jurusanSearch,
+  validateSearch: katalogSearch,
+  loaderDeps: ({ search }) => ({ j: search.j }),
+  loader: async ({ context, deps }) => { if (deps.j) await context.queryClient.ensureQueryData(majorDetailOptions(deps.j)); },
+  errorComponent: CatalogError, notFoundComponent: CatalogNotFound,
   head: () => ({
     meta: [
-      { title: "Prospek Kerja Lulusan SMK — Kenali Potensimu" },
+      { title: "Prospek Kerja Lulusan SMK di Kota Padang — Kenali Potensimu" },
       { name: "description", content: "Pilihan pekerjaan, tempat kerja, kisaran gaji, dan jenjang karier untuk lulusan setiap jurusan SMK." },
       { property: "og:title", content: "Prospek Kerja Lulusan SMK" },
       { property: "og:description", content: "Kenali pekerjaan dan jenjang karier setelah lulus SMK." },
@@ -21,17 +30,20 @@ export const Route = createFileRoute("/pekerjaan")({
 });
 
 function Page() {
-  const { j = "tkj" } = Route.useSearch();
+  const search = Route.useSearch();
   const nav = Route.useNavigate();
-  const jur = getJurusan(j);
-  const info = INFO_JURUSAN[j];
-  return (
-    <>
-      <PageHero emoji="💼" title="Rekomendasi Pekerjaan" subtitle="Lihat pilihan karier, tempat bekerja, dan langkah awal yang bisa kamu siapkan dari setiap jurusan." />
-      <div className="mx-auto max-w-5xl px-4 py-8">
-        <JurusanPicker value={j} onChange={(id) => nav({ search: { j: id }, replace: true })} />
+  return <><PageHero emoji="💼" title="Rekomendasi Pekerjaan" subtitle="Lihat pilihan karier, tempat bekerja, dan langkah awal yang bisa kamu siapkan. Panduan eksplorasi SMK di Kota Padang." />
+    <JurusanExplorer to="/pekerjaan" search={search} onSearch={(s) => nav({ search: s, replace: true })}>{search.j && <Detail id={search.j} />}</JurusanExplorer>
+  </>;
+}
+function Detail({ id }: { id: JurusanId }) {
+  const { data } = useSuspenseQuery(majorDetailOptions(id));
+  if (!data) throw notFound();
+  const jur = data.major;
+  const info = data.details;
+  return <>
         <div className="mt-5 grid items-center gap-5 rounded-2xl border border-border bg-soft p-5 md:grid-cols-[180px_1fr]">
-          <img src={FOTO[j]} alt={`Kegiatan yang berkaitan dengan ${jur.nama}`} className="aspect-[4/3] w-full rounded-xl object-cover md:h-36" />
+          <JurusanVisual jurusan={jur} priority className="aspect-[4/3] w-full rounded-xl object-cover md:h-36" />
           <div>
             <p className="text-xs font-semibold text-primary">{jur.singkatan}</p>
             <h2 className="mt-1 text-2xl font-semibold">{jur.nama}</h2>
@@ -78,7 +90,6 @@ function Page() {
             {info.persiapan.map((siap) => <li key={siap} className="flex gap-2 text-sm leading-relaxed"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />{siap}</li>)}
           </ul>
         </section>
-      </div>
-    </>
-  );
+
+  </>;
 }
