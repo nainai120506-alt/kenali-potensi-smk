@@ -54,7 +54,7 @@ export function SiteFooter() {
           <img src={logo} alt="" width={1024} height={1024} loading="lazy" className="size-8 object-contain" />
           <p className="font-display text-xl font-semibold">Kenali Potensimu</p>
         </div>
-        <p className="max-w-md text-sm text-muted-foreground">Kenali pilihanmu, temukan arah belajar yang sesuai, dan siapkan masa depanmu.</p>
+        <p className="max-w-md text-sm text-muted-foreground">Panduan eksplorasi jurusan SMK di Kota Padang, Sumatera Barat. Kenali pilihanmu dan siapkan masa depanmu.</p>
         <p className="text-xs text-muted-foreground">Foto kegiatan: <a href="https://unsplash.com" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-primary">Unsplash</a></p>
       </div>
     </footer>
