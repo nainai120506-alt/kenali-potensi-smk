@@ -1,0 +1,1 @@
+REVOKE INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER ON TABLE public.major_catalog FROM anon, authenticated; GRANT SELECT ON TABLE public.major_catalog TO anon, authenticated;

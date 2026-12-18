@@ -26,4 +26,8 @@ describe("katalog eksplorasi", () => {
     expect(katalogSearch({ j: "tidak-ada", b: "salah" })).toEqual({});
     expect(cariJurusan("seni", "tidak ada")).toEqual([]);
   });
+  it("mempertahankan spasi saat mengetik nama jurusan beberapa kata", () => {
+    expect(katalogSearch({ b: "agribisnis", q: "Nautika " }).q).toBe("Nautika ");
+    expect(cariJurusan("agribisnis", " Nautika Kapal Niaga ").map((j) => j.id)).toEqual(["nkn"]);
+  });
 });

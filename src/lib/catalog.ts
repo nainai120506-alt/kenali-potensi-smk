@@ -15,10 +15,11 @@ export interface KatalogSearch { b?: string; j?: JurusanId; q?: string }
 export function katalogSearch(s: Record<string, unknown>): KatalogSearch {
   const j = typeof s["j"] === "string" ? JURUSAN.find((x) => x.id === s["j"]) : undefined;
   const b = BIDANG.find((x) => x.id === s["b"]);
-  const q = typeof s["q"] === "string" ? s["q"].trim() : "";
+  // Keep word separators while the visitor types; trim only when matching.
+  const q = typeof s["q"] === "string" ? s["q"] : "";
   return { ...(b ? { b: b.id } : {}), ...(j ? { j: j.id, b: bidangJurusan(j.id) } : {}), ...(q ? { q } : {}) };
 }
 export function cariJurusan(b: string, q = "") {
   const bidang = BIDANG.find((x) => x.id === b);
-  return JURUSAN.filter((j) => j.bidang === bidang?.nama && [j.nama, j.singkatan, ...(ALIAS[j.id] ?? [])].join(" ").toLocaleLowerCase("id").includes(q.toLocaleLowerCase("id")));
+  return JURUSAN.filter((j) => j.bidang === bidang?.nama && [j.nama, j.singkatan, ...(ALIAS[j.id] ?? [])].join(" ").toLocaleLowerCase("id").includes(q.trim().toLocaleLowerCase("id")));
 }

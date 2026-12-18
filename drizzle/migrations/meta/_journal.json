@@ -8,6 +8,13 @@
       "when": 1797438635887,
       "tag": "0000_create_public_major_catalog",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797576456400,
+      "tag": "0001_restrict_catalog_to_read_only",
+      "breakpoints": true
     }
   ]
 }
