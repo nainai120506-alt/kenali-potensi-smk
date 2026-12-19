@@ -1,5 +1,7 @@
 # Pengembangan Kenali Potensimu
 
+- [x] Tambahkan gambar kegiatan yang sesuai untuk 37 jurusan baru pada daftar dan detail ketiga fitur.
+- [x] Periksa gambar jurusan baru di desktop dan ponsel tanpa mengubah konten atau penilaian.
 - [x] Periksa struktur, konten, dan aturan penilaian lama.
 - [x] Konfirmasi tambahan bidang Kesehatan (total delapan bidang).
 - [x] Perluas katalog lengkap tanpa duplikasi dan simpan di Lovable Cloud.
