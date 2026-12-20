@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, Briefcase, Brain, ClipboardCheck } from "lucide-react";
-import heroAsset from "@/assets/hero-siswa-smk.png.asset.json";
-const hero = heroAsset.url;
 import { BIDANG } from "@/lib/bidang";
 import { JURUSAN } from "@/lib/jurusan";
+
+const hero = "/images/hero-siswa-smk.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({

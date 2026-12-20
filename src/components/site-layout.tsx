@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
-import logoAsset from "@/assets/logo-kompas.png.asset.json";
-const logo = logoAsset.url;
+
+const logo = "/images/logo-kompas.png";
 
 const NAV = [
   { to: "/jurusan", label: "Informasi Jurusan" },

@@ -33,4 +33,4 @@ use the editor.
 - Preserve the five public TanStack routes and Indonesian educational content; use validated URL search for the shared field → major → detail flow so browser history and direct links remain usable.
 - Keep the fixed major catalogue in src/lib/jurusan.ts (new-major specifications in src/lib/jurusan-baru.ts) and scoring in src/lib/quiz.ts, with rule tests under src/test; synchronize catalogue releases with Lovable Cloud major_catalog so static quiz definitions and stored details agree.
 - Read public major details one row at a time through catalog.functions.ts using a publishable-key client and SELECT-only RLS; cache by major ID with TanStack Query to avoid privileged or whole-table detail reads.
-- Store imported photographs and logos as Lovable asset pointers; only the favicon is a binary public file, avoiding large media in the repository.
+- Store photographs, illustrations, and logos as original-format binary files under public/images and reference them with /images paths so Git clones and external deployments need no Lovable asset service; keep the favicon at public/favicon.png.
