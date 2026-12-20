@@ -2,7 +2,7 @@
 
 - [x] Pindahkan seluruh 55 gambar dari aset Lovable ke `public/images/` dengan format dan isi asli.
 - [x] Ganti seluruh referensi gambar ke path lokal dan hapus dependensi kode pada pointer aset.
-- [ ] Periksa kelima halaman, seluruh gambar jurusan, dan tampilan desktop/ponsel.
+- [x] Periksa kelima halaman, seluruh gambar jurusan, dan tampilan desktop/ponsel; tidak ada permintaan aset `__l5e` atau kesalahan halaman.
 - [x] Tambahkan gambar kegiatan yang sesuai untuk 37 jurusan baru pada daftar dan detail ketiga fitur.
 - [x] Periksa gambar jurusan baru di desktop dan ponsel tanpa mengubah konten atau penilaian.
 - [x] Periksa struktur, konten, dan aturan penilaian lama.
